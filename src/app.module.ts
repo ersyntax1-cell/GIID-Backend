@@ -1,9 +1,24 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { AuthModule } from './auth/auth.module';
+import { ConfigModule } from '@nestjs/config';
+import { UserModule } from './user/user.module';
+import { MongooseModule } from '@nestjs/mongoose';
+import { ProductModule } from './product/product.module';
+import { TooltipModule } from './tooltip/tooltip.module';
 
 @Module({
-  imports: [],
+  imports: [
+    AuthModule,
+    ConfigModule.forRoot({
+      isGlobal: true
+    }),
+    MongooseModule.forRoot('mongodb://localhost:27017/database'),
+    UserModule,
+    ProductModule,
+    TooltipModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
