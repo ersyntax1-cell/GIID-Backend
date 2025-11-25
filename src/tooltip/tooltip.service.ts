@@ -1,4 +1,63 @@
 import { Injectable } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { Tooltip, TooltipDocument } from './schema/tooltip.schema';
+import { Model } from 'mongoose';
+import { TooltipDTO } from './dto/tooltip.dto';
+import { ProductService } from 'src/product/product.service';
 
 @Injectable()
-export class TooltipService {}
+export class TooltipService {
+    constructor(
+        @InjectModel(Tooltip.name) private tooltipModel: Model<TooltipDocument>,
+        private productService: ProductService
+    ){ }
+
+    async create (
+        data: TooltipDTO,
+    ) {
+        const newTooltip = new this.tooltipModel(data);
+        await this.productService.updateProduct(
+            newTooltip._id,
+            newTooltip.productId
+        );
+        newTooltip.save();
+        return {
+            message: "A tooltip already saved."
+        }
+    }
+
+    async getById (
+        id: string
+    ) {
+        const tooltip = await this.tooltipModel.findById(id);
+        return {
+            message: `Tooltip successfully received with this ID ${id}`,
+            data: tooltip
+        }
+    }
+
+    async remove (
+        id: string
+    ) {
+        await this.tooltipModel.findByIdAndDelete(id);
+        return {
+            message: 'Tooltip successfully removed.'
+        }
+    }
+
+    async edit (
+        id: string,
+        data: TooltipDTO
+    ) {
+        await this.tooltipModel.findByIdAndUpdate(id, data);
+        return {
+            message: 'Tooltip successfully updated.'
+        }
+    }
+
+    async get (
+        productId: string
+    ) {
+        return await this.tooltipModel.find({ productId }).populate('productId')
+    }
+}

@@ -2,7 +2,6 @@ import {
     IsString
 } from "class-validator";
 
-
 export class TooltipDTO {
     @IsString()
     selector: string;
@@ -15,4 +14,7 @@ export class TooltipDTO {
 
     @IsString()
     description: string;
+
+    @IsString()
+    productId: string;
 }

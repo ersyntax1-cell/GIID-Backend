@@ -1,13 +1,17 @@
 import {
     Body,
     Controller,
+    Get,
     Post,
+    Req,
     UnauthorizedException,
+    UseGuards,
 } from '@nestjs/common';
 
 import { AuthService } from './auth.service';
 import { UserService } from 'src/user/user.service';
 import { UserDto } from 'src/user/dto/user.dto';
+import { JwtAuthGuard } from './guard/auth.guard';
 
 @Controller('auth')
 export class AuthController {
@@ -31,5 +35,16 @@ export class AuthController {
         }
 
         return this.authService.login(user);
+    }
+
+    @UseGuards(JwtAuthGuard)
+    @Get("token")
+    checkToken (
+        @Req() req: Request
+    ) {
+        return {
+            valid: true,
+            user: req['user']
+        };
     }
 }
