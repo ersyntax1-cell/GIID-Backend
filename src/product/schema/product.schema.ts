@@ -7,7 +7,7 @@ export type ProductDocument = Product & Document;
 @Schema({ timestamps: true })
 export class Product {
     @Prop({ required: true })
-    domain: string;
+    name: string;
 
     @Prop({
         required: true,

@@ -6,6 +6,7 @@ import {
     UseGuards
 } from '@nestjs/common';
 import { ProductService } from './product.service';
+// import { JwtAuthGuard } from 'src/auth/guard/auth.guard';
 
 @Controller('product')
 // @UseGuards(JwtAuthGuard)
@@ -14,17 +15,17 @@ export class ProductController {
         private readonly productService: ProductService
     ) {}
 
-    @Post(':domain')
+    @Post(':name')
     async createProduct (
-        @Param('domain') domain: string
+        @Param('name') name: string
     ) {
-        return await this.productService.createProduct(domain);
+        return await this.productService.createProduct(name);
     }
 
-    @Get(':domain')
+    @Get(':name')
     async getProduct (
-        @Param('domain') domain: string
+        @Param('name') name: string
     ) {
-        return await this.productService.findByDomain(domain);
+        return await this.productService.findByName(name);
     }
 }

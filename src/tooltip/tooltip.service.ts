@@ -1,7 +1,7 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Tooltip, TooltipDocument } from './schema/tooltip.schema';
-import { Model } from 'mongoose';
+import { Model, Types } from 'mongoose';
 import { TooltipDTO } from './dto/tooltip.dto';
 import { ProductService } from 'src/product/product.service';
 
@@ -39,7 +39,14 @@ export class TooltipService {
     async remove (
         id: string
     ) {
-        await this.tooltipModel.findByIdAndDelete(id);
+        const deletedTooltip = await this.tooltipModel.findByIdAndDelete(id);
+        if (!deletedTooltip) {
+            throw new NotFoundException('Tooltip not found.');
+        }
+        await this.productService.deleteTooltip(
+            deletedTooltip.productId,
+            new Types.ObjectId(id)
+        );
         return {
             message: 'Tooltip successfully removed.'
         }

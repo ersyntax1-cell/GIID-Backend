@@ -1,7 +1,15 @@
 import { Injectable } from '@nestjs/common';
-import { Model, Types } from 'mongoose';
-import { Product, ProductDocument } from './schema/product.schema';
 import { InjectModel } from '@nestjs/mongoose';
+
+import {
+    Model,
+    Types
+} from 'mongoose';
+
+import {
+    Product,
+    ProductDocument
+} from './schema/product.schema';
 
 @Injectable()
 export class ProductService {
@@ -10,38 +18,51 @@ export class ProductService {
     ) { }
 
     async createProduct(
-        domain: string
+        name: string
     ) {
-        const product = await this.findByDomain(domain);
+        const product = await this.findByName(name);
         if (product) {
             return {
-                message: "A product with this domain is already exists.",
+                message: "A product with this name is already exists.",
                 productId: product._id,
             }
         }
 
-        const newProduct = new this.productModel({ domain });
+        const newProduct = new this.productModel({ name });
         await newProduct.save();
         const productId = newProduct._id
         return {
-            message: "The domain has been saved",
+            message: "The name has been saved",
             productId
         }
     }
 
-    async findByDomain(
-        domain: string
+    async findByName(
+        name: string
     ) {
-        return await this.productModel.findOne({ domain }).populate('tooltips');
+        return await this.productModel.findOne({ name }).populate('tooltips');
     }
 
-    async updateProduct(toolTipId: Types.ObjectId, productId: Types.ObjectId) {
-        await this.productModel.updateOne({ _id: productId }, {
-            $addToSet: {
-                tooltips: new Types.ObjectId(toolTipId)
+    async updateProduct(
+        toolTipId: Types.ObjectId,
+        productId: Types.ObjectId
+    ) {
+        await this.productModel.updateOne(
+            { _id: productId },
+            {
+                $addToSet: {
+                    tooltips: new Types.ObjectId(toolTipId)
+                }
             }
-        })
+        )
+    }
+    async deleteTooltip(
+        productId: Types.ObjectId,
+        toolTipId: Types.ObjectId
+    ) {
+        await this.productModel.updateMany(
+            { _id: productId },
+            { $pull: { tooltips: toolTipId } }
+        )
     }
 }
-
-// /file/script.js

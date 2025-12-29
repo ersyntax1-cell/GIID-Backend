@@ -8,6 +8,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { ProductModule } from './product/product.module';
 import { TooltipModule } from './tooltip/tooltip.module';
 import { UploadModule } from './upload/upload.module';
+import { DocumentationModule } from './documentation/documentation.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { UploadModule } from './upload/upload.module';
     ProductModule,
     TooltipModule,
     UploadModule,
+    DocumentationModule,
   ],
   controllers: [AppController],
   providers: [AppService],
