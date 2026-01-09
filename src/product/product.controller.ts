@@ -22,10 +22,10 @@ export class ProductController {
         return await this.productService.createProduct(name);
     }
 
-    @Get(':name')
-    async getProduct (
-        @Param('name') name: string
+    @Get(':id')
+    async getProductById (
+        @Param('id') id: string
     ) {
-        return await this.productService.findByName(name);
+        return await this.productService.findById(id);
     }
 }

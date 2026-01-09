@@ -10,23 +10,24 @@ export class TooltipService {
     constructor(
         @InjectModel(Tooltip.name) private tooltipModel: Model<TooltipDocument>,
         private productService: ProductService
-    ){ }
+    ) { }
 
-    async create (
+    async create(
         data: TooltipDTO,
     ) {
-        const newTooltip = new this.tooltipModel(data);
+        const newTooltip = await this.tooltipModel.create(data);
         await this.productService.updateProduct(
+            newTooltip.productId,
             newTooltip._id,
-            newTooltip.productId
         );
-        newTooltip.save();
+        await newTooltip.save();
+        
         return {
             message: "A tooltip already saved."
         }
     }
 
-    async getById (
+    async getById(
         id: string
     ) {
         const tooltip = await this.tooltipModel.findById(id);
@@ -36,7 +37,7 @@ export class TooltipService {
         }
     }
 
-    async remove (
+    async remove(
         id: string
     ) {
         const deletedTooltip = await this.tooltipModel.findByIdAndDelete(id);
@@ -52,7 +53,7 @@ export class TooltipService {
         }
     }
 
-    async edit (
+    async edit(
         id: string,
         data: TooltipDTO
     ) {
@@ -62,7 +63,7 @@ export class TooltipService {
         }
     }
 
-    async get (
+    async get(
         productId: string
     ) {
         return await this.tooltipModel.find({ productId }).populate('productId')

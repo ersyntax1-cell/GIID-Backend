@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { UserModule } from './user/user.module';
 import { MongooseModule } from '@nestjs/mongoose';
 import { ProductModule } from './product/product.module';
@@ -16,7 +16,12 @@ import { DocumentationModule } from './documentation/documentation.module';
     ConfigModule.forRoot({
       isGlobal: true
     }),
-    MongooseModule.forRoot('mongodb://localhost:27017/database'),
+    MongooseModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        uri: config.get<string>('MONGO_URI'),
+      }),
+    }),
     UserModule,
     ProductModule,
     TooltipModule,
@@ -26,4 +31,4 @@ import { DocumentationModule } from './documentation/documentation.module';
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule { }
