@@ -48,9 +48,11 @@ export class ProductService {
     async findById(
         productId: string
     ) {
-        const product = await this.productModel.findById(productId).populate('tooltips');
+        const product = await this.productModel.findById(productId);
         if (!product) throw new NotFoundException('Product not found.');
-        return product;
+        return {
+            productId: product._id,
+        };
     } 1
 
     async updateProduct(
