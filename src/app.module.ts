@@ -14,7 +14,7 @@ import { DocumentationModule } from './documentation/documentation.module';
   imports: [
     AuthModule,
     ConfigModule.forRoot({
-      isGlobal: true
+      isGlobal: true,
     }),
     MongooseModule.forRootAsync({
       inject: [ConfigService],

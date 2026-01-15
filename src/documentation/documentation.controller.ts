@@ -1,20 +1,15 @@
 import {
     Controller,
     Get,
-    Header,
-    Param
+    Param,
+    Res
 } from '@nestjs/common';
-import { DocumentationService } from './documentation.service';
+import type { Response } from 'express';
 
 @Controller('documentation')
 export class DocumentationController {
-    constructor(
-        private readonly documentationService: DocumentationService
-    ) { }
-
-    @Get(":productId/tooltip.js")
-    @Header('Content-Type', 'application/javascript')
-    generate(@Param('productId') id: string) {
-        return this.documentationService.generateScript(id);
+    @Get(':productId/tooltip.js')
+    getTooltipJs(@Param('productId') productId: string, @Res() res: Response) {
+        res.redirect(`/static/js-file/tooltip.bootstrap.js?productId=${productId}`);
     }
 }

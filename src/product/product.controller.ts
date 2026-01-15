@@ -1,4 +1,5 @@
 import {
+    Body,
     Controller,
     Get,
     Param,
@@ -15,17 +16,17 @@ export class ProductController {
         private readonly productService: ProductService
     ) {}
 
-    @Post(':name')
+    @Post()
     async createProduct (
-        @Param('name') name: string
+        @Body() body: { name: string, host: string },
     ) {
-        return await this.productService.createProduct(name);
+        return await this.productService.createProduct(body.name, body.host);
     }
 
-    @Get(':id')
-    async getProductById (
-        @Param('id') id: string
+    @Get(':host')
+    async getProductByName (
+        @Param('host') host: string
     ) {
-        return await this.productService.findById(id);
+        return await this.productService.findByHost(host);
     }
 }

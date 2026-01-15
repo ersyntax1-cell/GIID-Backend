@@ -21,28 +21,33 @@ export class ProductService {
         @InjectModel(Product.name) private productModel: Model<ProductDocument>,
     ) { }
 
-    async createProduct(name: string) {
-        const exists = await this.productModel.findOne({ name });
+    async createProduct(
+        name: string,
+        host: string
+    ) {
+        const exists = await this.productModel.findOne({ host });
         if (exists) {
-          throw new BadRequestException('Already exists');
+            throw new BadRequestException('Already exists');
         }
-      
+
         const product = await this.productModel.create({
-          name,
-          tooltips: [],
+            name,
+            host,
+            tooltips: [],
         });
-      
+        await product.save();
+
         return {
             message: "Product created successfully",
             productId: product._id,
         };
-      }
-      
+    }
 
-    async findByName(
-        name: string
-    ) {
-        return await this.productModel.findOne({ name }).populate('tooltips');
+
+    async findByHost(host: string) {
+        const product = await this.productModel.findOne({ host });
+        if (!product) throw new NotFoundException();
+        return { productId: product._id };
     }
 
     async findById(
@@ -50,10 +55,8 @@ export class ProductService {
     ) {
         const product = await this.productModel.findById(productId);
         if (!product) throw new NotFoundException('Product not found.');
-        return {
-            productId: product._id,
-        };
-    } 1
+        return product;
+    }
 
     async updateProduct(
         tooltipId: Types.ObjectId,

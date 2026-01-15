@@ -6,8 +6,11 @@ export type ProductDocument = Product & Document;
 
 @Schema({ timestamps: true })
 export class Product {
-    @Prop({ required: true, unique: true, index: true })
+    @Prop({ required: true })
     name: string;
+
+    @Prop({ required: true, unique: true })
+    host: string;
 
     @Prop({
         required: true,
