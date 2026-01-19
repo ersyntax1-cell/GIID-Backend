@@ -24,7 +24,7 @@ export class ProductController {
     }
 
     @Get(':host')
-    async getProductByName (
+    async getProductByHost (
         @Param('host') host: string
     ) {
         return await this.productService.findByHost(host);
