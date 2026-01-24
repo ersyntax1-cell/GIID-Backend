@@ -22,10 +22,6 @@ async function bootstrap() {
     prefix: '/uploads',
   });
 
-  app.useStaticAssets(join(__dirname, '..', 'public'), {
-    prefix: '/static',
-  });
-
   await app.listen(process.env.PORT ?? 3000);
 }
 bootstrap();

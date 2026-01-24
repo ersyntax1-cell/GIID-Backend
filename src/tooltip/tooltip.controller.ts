@@ -6,14 +6,14 @@ import {
     Param,
     Post,
     Put,
-    UseGuards
+    // UseGuards
 } from '@nestjs/common';
 import { TooltipDTO } from './dto/tooltip.dto';
 import { TooltipService } from './tooltip.service';
-import { JwtAuthGuard } from 'src/auth/guard/auth.guard';
+// import { JwtAuthGuard } from 'src/auth/guard/auth.guard';
 
 @Controller('tooltip')
-@UseGuards(JwtAuthGuard)
+// @UseGuards(JwtAuthGuard)
 export class TooltipController {
 
     constructor(
