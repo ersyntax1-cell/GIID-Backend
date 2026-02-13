@@ -9,6 +9,7 @@ import { ProductModule } from './product/product.module';
 import { TooltipModule } from './tooltip/tooltip.module';
 import { UploadModule } from './upload/upload.module';
 import { DocumentationModule } from './documentation/documentation.module';
+import { BrandingModule } from './branding/branding.module';
 
 @Module({
   imports: [
@@ -27,6 +28,7 @@ import { DocumentationModule } from './documentation/documentation.module';
     TooltipModule,
     UploadModule,
     DocumentationModule,
+    BrandingModule,
   ],
   controllers: [AppController],
   providers: [AppService],

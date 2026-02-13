@@ -11,12 +11,12 @@ import {
     IMAGE_POSITION_VALUES,
     SIZE_VALUES,
     TEXT_POSITION_VALUES,
-} from 'src/shared/enums/tooltip.enums';
+} from 'src/shared/enums/tooltip.enum';
 import type {
     ImagePositionType,
     SizeType,
     TextPositionType
-} from 'src/shared/enums/tooltip.enums';
+} from 'src/shared/enums/tooltip.enum';
 
 export type TooltipDocument = HydratedDocument<Tooltip>;
 
@@ -33,12 +33,6 @@ export const TooltipSizeSchema = SchemaFactory.createForClass(TooltipSize);
 
 @Schema({ _id: false })
 export class TooltipPosition {
-    @Prop({ type: String, enum: TEXT_POSITION_VALUES, required: true })
-    title: TextPositionType;
-
-    @Prop({ type: String, enum: TEXT_POSITION_VALUES, required: true })
-    description: TextPositionType;
-
     @Prop({ type: String, enum: IMAGE_POSITION_VALUES, required: false })
     image?: ImagePositionType;
 }
@@ -62,12 +56,6 @@ export class Tooltip {
 
     @Prop({ required: false, trim: true })
     image?: string;
-
-    @Prop({
-        type: TooltipSizeSchema,
-        required: true
-    })
-    size: TooltipSize;
 
     @Prop({
         type: TooltipPositionSchema,
