@@ -16,11 +16,12 @@ export class TooltipService {
         data: TooltipDTO,
     ) {
         const newTooltip = await this.tooltipModel.create(data);
-        await this.productService.updateProduct(
-            newTooltip.productId,
-            newTooltip._id,
-        );
         await newTooltip.save();
+
+        await this.productService.updateProduct(
+            newTooltip._id,
+            new Types.ObjectId(data.productId)
+        );
         
         return {
             message: "A tooltip already saved."

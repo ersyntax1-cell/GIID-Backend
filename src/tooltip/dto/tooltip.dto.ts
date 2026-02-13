@@ -40,6 +40,9 @@ export class TooltipDTO {
     selector: string;
 
     @IsString()
+    pathname: string;
+
+    @IsString()
     @IsOptional()
     image?: string;
 
@@ -47,7 +50,8 @@ export class TooltipDTO {
     title: string;
 
     @IsString()
-    description: string;
+    @IsOptional()
+    description?: string;
 
     @ValidateNested()
     @Type(() => SizeDTO)
