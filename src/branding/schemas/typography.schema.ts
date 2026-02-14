@@ -13,17 +13,6 @@ import {
 } from '../constants/branding.constants';
 
 @Schema({ _id: false })
-export class ColorPaletteItem {
-    @Prop({ type: String, required: true, trim: true })
-    color: string;
-
-    @Prop({ type: String, required: false, trim: true })
-    hover?: string;
-}
-
-export const ColorPaletteItemSchema = SchemaFactory.createForClass(ColorPaletteItem);
-
-@Schema({ _id: false })
 export class TypographyItem {
     @Prop({ type: String, enum: FONT_SIZE_VALUES, required: true })
     size: FontSize;
@@ -33,4 +22,3 @@ export class TypographyItem {
 }
 
 export const TypographyItemSchema = SchemaFactory.createForClass(TypographyItem);
-

@@ -7,14 +7,15 @@ import {
     HydratedDocument,
     Types
 } from 'mongoose';
+
 import {
-    ColorPaletteItem,
-    ColorPaletteItemSchema,
     TypographyItem,
     TypographyItemSchema
-} from './branding-items.schema';
-
-export type BrandingDocument = HydratedDocument<Branding>;
+} from './typography.schema';
+import {
+    ColorPaletteItem,
+    ColorPaletteItemSchema
+} from './color-palette.schema';
 
 @Schema({ timestamps: true })
 export class Branding {
@@ -64,4 +65,5 @@ export class Branding {
     productId: Types.ObjectId;
 }
 
+export type BrandingDocument = HydratedDocument<Branding>;
 export const BrandingSchema = SchemaFactory.createForClass(Branding);
