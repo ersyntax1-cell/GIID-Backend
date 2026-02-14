@@ -1,8 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Tooltip, TooltipDocument } from './schema/tooltip.schema';
+import { Tooltip, TooltipDocument } from './schemas/tooltip.schema';
 import { Model, Types } from 'mongoose';
-import { TooltipDTO } from './dto/tooltip.dto';
+import { TooltipDto } from './dto/tooltip.dto';
 import { ProductService } from 'src/product/product.service';
 
 @Injectable()
@@ -13,7 +13,7 @@ export class TooltipService {
     ) { }
 
     async create(
-        data: TooltipDTO,
+        data: TooltipDto,
     ) {
         const newTooltip = await this.tooltipModel.create(data);
         await newTooltip.save();
@@ -56,7 +56,7 @@ export class TooltipService {
 
     async edit(
         id: string,
-        data: TooltipDTO
+        data: TooltipDto
     ) {
         await this.tooltipModel.findByIdAndUpdate(id, data);
         return {

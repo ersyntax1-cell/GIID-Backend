@@ -13,7 +13,7 @@ import {
 import {
     Product,
     ProductDocument
-} from './schema/product.schema';
+} from './schemas/product.schema';
 
 @Injectable()
 export class ProductService {

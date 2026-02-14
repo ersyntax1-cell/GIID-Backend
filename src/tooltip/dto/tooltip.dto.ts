@@ -1,24 +1,17 @@
 import {
     IsString,
-    IsEnum,
     ValidateNested,
     IsOptional
 } from "class-validator";
 import {
     Type
 } from "class-transformer";
+
 import {
-    TEXT_POSITION_VALUES,
-    type TextPositionType,
-} from "src/shared/enums/tooltip.enum";
+    PositionDto
+} from "./position.dto";
 
-class PositionDTO {
-    @IsEnum(TEXT_POSITION_VALUES)
-    @IsOptional()
-    image?: TextPositionType
-}
-
-export class TooltipDTO {
+export class TooltipDto {
     @IsString()
     selector: string;
 
@@ -37,8 +30,8 @@ export class TooltipDTO {
     description?: string;
 
     @ValidateNested()
-    @Type(() => PositionDTO)
-    position: PositionDTO;
+    @Type(() => PositionDto)
+    position: PositionDto;
 
     @IsString()
     productId: string;

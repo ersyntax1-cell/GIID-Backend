@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { TooltipController } from './tooltip.controller';
 import { TooltipService } from './tooltip.service';
 import { MongooseModule } from '@nestjs/mongoose';
-import { Tooltip, TooltipSchema } from './schema/tooltip.schema';
+import { Tooltip, TooltipSchema } from './schemas/tooltip.schema';
 import { ProductModule } from 'src/product/product.module';
 
 @Module({

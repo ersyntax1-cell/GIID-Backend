@@ -1,6 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document, Types } from 'mongoose';
-import { Tooltip } from 'src/tooltip/schema/tooltip.schema';
+import { Tooltip } from 'src/tooltip/schemas/tooltip.schema';
 
 export type ProductDocument = Product & Document;
 
