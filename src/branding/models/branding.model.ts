@@ -11,7 +11,7 @@ interface TypographyItem {
     alignment: FontAlignment;
 }
 
-interface BrandingModel {
+export interface BrandingModel {
     title: TypographyItem;
     description: TypographyItem;
 

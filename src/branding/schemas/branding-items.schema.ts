@@ -6,11 +6,11 @@ import {
 import type {
     FontAlignment,
     FontSize
-} from '../branding.constants';
+} from '../constants/branding.constants';
 import {
     FONT_ALIGNMENT_VALUES,
     FONT_SIZE_VALUES
-} from '../branding.constants';
+} from '../constants/branding.constants';
 
 @Schema({ _id: false })
 export class ColorPaletteItem {

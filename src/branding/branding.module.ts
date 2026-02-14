@@ -1,9 +1,19 @@
 import { Module } from '@nestjs/common';
 import { BrandingService } from './branding.service';
 import { BrandingController } from './branding.controller';
+import { MongooseModule } from '@nestjs/mongoose';
+import {
+  Branding,
+  BrandingSchema
+} from './schemas/branding.schema';
+import { ProductModule } from 'src/product/product.module';
 
 @Module({
+  imports: [
+    MongooseModule.forFeature([{ name: Branding.name, schema: BrandingSchema }]),
+    ProductModule
+  ],
   controllers: [BrandingController],
   providers: [BrandingService],
 })
-export class BrandingModule {}
+export class BrandingModule { }
