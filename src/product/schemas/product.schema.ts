@@ -20,6 +20,13 @@ export class Product {
         }]
     })
     tooltips: Types.ObjectId[];
+
+    @Prop({
+        type: Types.ObjectId,
+        ref: 'Branding',
+        required: true
+    })
+    branding: Types.ObjectId;
 }
 
 export const ProductSchema = SchemaFactory.createForClass(Product);
