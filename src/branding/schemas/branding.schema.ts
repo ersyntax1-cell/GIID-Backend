@@ -16,6 +16,14 @@ import {
     ColorPaletteItem,
     ColorPaletteItemSchema
 } from './color-palette.schema';
+import {
+    Button,
+    ButtonSchema
+} from './button.schema';
+import {
+    Grabber,
+    GrabberSchema
+} from './grabber.schema';
 
 @Schema({ timestamps: true })
 export class Branding {
@@ -30,6 +38,18 @@ export class Branding {
         required: true
     })
     description: TypographyItem;
+
+    @Prop({
+        type: ButtonSchema,
+        required: true
+    })
+    button: Button;
+
+    @Prop({
+        type: GrabberSchema,
+        required: true
+    })
+    grabber: Grabber;
 
     @Prop({
         type: ColorPaletteItemSchema,
@@ -59,8 +79,7 @@ export class Branding {
         type: Types.ObjectId,
         ref: 'Product',
         required: true,
-        unique: true,
-        index: true
+        unique: true
     })
     productId: Types.ObjectId;
 }

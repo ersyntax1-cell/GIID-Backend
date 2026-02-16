@@ -1,7 +1,17 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+    BadRequestException,
+    Injectable,
+    NotFoundException
+} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Tooltip, TooltipDocument } from './schemas/tooltip.schema';
-import { Model, Types } from 'mongoose';
+import {
+    Tooltip,
+    TooltipDocument
+} from './schemas/tooltip.schema';
+import {
+    Model,
+    Types
+} from 'mongoose';
 import { TooltipDto } from './dto/tooltip.dto';
 import { ProductService } from 'src/product/product.service';
 
@@ -15,14 +25,14 @@ export class TooltipService {
     async create(
         data: TooltipDto,
     ) {
-        const newTooltip = await this.tooltipModel.create(data);
-        await newTooltip.save();
+        const tooltip = await this.tooltipModel.create(data);
+        await tooltip.save();
 
         await this.productService.updateProduct(
-            newTooltip._id,
+            tooltip._id,
             new Types.ObjectId(data.productId)
         );
-        
+
         return {
             message: "A tooltip already saved."
         }
@@ -68,5 +78,15 @@ export class TooltipService {
         productId: string
     ) {
         return await this.tooltipModel.find({ productId }).populate('productId')
+    }
+
+    async findBySelector(
+        selector: string
+    ) {
+        const tooltip = await this.tooltipModel.findOne({ selector });
+        if (tooltip) {
+            throw new BadRequestException('Tooltip already exists.');
+        }
+        return tooltip;
     }
 }
