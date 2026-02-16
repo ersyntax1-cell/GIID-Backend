@@ -1,8 +1,5 @@
 import {
-    IsHexColor,
-    IsIn,
-    IsOptional,
-    IsString
+    IsIn
 } from 'class-validator';
 import type {
     FontAlignment,
@@ -13,17 +10,6 @@ import {
     FONT_SIZE_VALUES
 } from '../constants/branding.constants';
 
-export class ColorPaletteItemDto {
-    @IsString()
-    @IsHexColor()
-    color: string;
-
-    @IsOptional()
-    @IsString()
-    @IsHexColor()
-    hover?: string;
-}
-
 export class TypographyItemDto {
     @IsIn(FONT_SIZE_VALUES)
     size: FontSize;
@@ -31,4 +17,3 @@ export class TypographyItemDto {
     @IsIn(FONT_ALIGNMENT_VALUES)
     alignment: FontAlignment;
 }
-
