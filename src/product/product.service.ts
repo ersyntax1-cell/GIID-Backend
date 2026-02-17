@@ -14,12 +14,33 @@ import {
     Product,
     ProductDocument
 } from './schemas/product.schema';
+import { Tooltip, TooltipDocument } from 'src/tooltip/schemas/tooltip.schema';
+import { Branding, BrandingDocument } from 'src/branding/schemas/branding.schema';
 
 @Injectable()
 export class ProductService {
     constructor(
         @InjectModel(Product.name) private productModel: Model<ProductDocument>,
+        @InjectModel(Tooltip.name) private tooltipModel: Model<TooltipDocument>,
+        @InjectModel(Branding.name) private brandingModel: Model<BrandingDocument>,
     ) { }
+
+    async setBranding(
+        productId: string,
+        brandingId: Types.ObjectId | null,
+    ) {
+        if (!Types.ObjectId.isValid(productId)) {
+            throw new BadRequestException('Invalid productId');
+        }
+        const res = await this.productModel.updateOne(
+            { _id: new Types.ObjectId(productId) },
+            { $set: { branding: brandingId } },
+        );
+
+        if (res.matchedCount === 0) {
+            throw new NotFoundException(`Product not found: ${productId}`);
+        }
+    }
 
     async createProduct(
         name: string,
@@ -34,6 +55,7 @@ export class ProductService {
             name,
             host,
             tooltips: [],
+            branding: null,
         });
         await product.save();
 
@@ -45,14 +67,21 @@ export class ProductService {
 
 
     async findByHost(host: string) {
-        const product = await this.productModel.findOne({ host });
+        const product = await this.productModel.findOne({ host }).populate('branding');
         if (!product) throw new NotFoundException();
-        return { productId: product._id };
+        return {
+            message: 'Product retrieved successfully',
+            productId: product._id,
+            branding: product.branding,
+        };
     }
 
     async findById(
         productId: string
     ) {
+        if (!Types.ObjectId.isValid(productId)) {
+            throw new BadRequestException('Invalid productId');
+        }
         const product = await this.productModel.findById(productId);
         if (!product) throw new NotFoundException('Product not found.');
         return product;

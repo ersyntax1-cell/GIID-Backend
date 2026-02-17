@@ -4,7 +4,8 @@ import {
   Param,
   Post,
   Put,
-  Get
+  Get,
+  Delete
 } from '@nestjs/common';
 import { BrandingService } from './branding.service';
 import { BrandingDto } from './dtos/branding.dto';
@@ -29,5 +30,10 @@ export class BrandingController {
   @Get(':productId')
   async getBrandingByProductId(@Param('productId') productId: string) {
     return this.brandingService.getByProductId(productId);
+  }
+
+  @Delete(':productId')
+  async removeBranding(@Param('productId') productId: string) {
+    return this.brandingService.remove(productId);
   }
 }

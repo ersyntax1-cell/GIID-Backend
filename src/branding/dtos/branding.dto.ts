@@ -1,4 +1,6 @@
 import {
+    IsMongoId,
+    IsNotEmpty,
     IsString,
     ValidateNested
 } from 'class-validator';
@@ -45,5 +47,7 @@ export class BrandingDto {
     secondaryButton: ColorPaletteItemDto;
 
     @IsString()
+    @IsNotEmpty()
+    @IsMongoId()
     productId: string;
 }

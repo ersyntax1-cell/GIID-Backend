@@ -1,6 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document, Types } from 'mongoose';
 import { Tooltip } from 'src/tooltip/schemas/tooltip.schema';
+import { Branding } from 'src/branding/schemas/branding.schema';
 
 export type ProductDocument = Product & Document;
 
@@ -23,10 +24,11 @@ export class Product {
 
     @Prop({
         type: Types.ObjectId,
-        ref: 'Branding',
-        required: true
+        ref: Branding.name,
+        required: false,
+        default: null,
     })
-    branding: Types.ObjectId;
+    branding: Types.ObjectId | null;
 }
 
 export const ProductSchema = SchemaFactory.createForClass(Product);

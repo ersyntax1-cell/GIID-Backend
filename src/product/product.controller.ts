@@ -1,12 +1,14 @@
 import {
     Body,
     Controller,
+    Delete,
     Get,
     Param,
     Post,
     UseGuards
 } from '@nestjs/common';
 import { ProductService } from './product.service';
+import { CreateProductDto } from './dtos/create-product.dto';
 // import { JwtAuthGuard } from 'src/auth/guard/auth.guard';
 
 @Controller('product')
@@ -18,7 +20,7 @@ export class ProductController {
 
     @Post()
     async createProduct (
-        @Body() body: { name: string, host: string },
+        @Body() body: CreateProductDto,
     ) {
         return await this.productService.createProduct(body.name, body.host);
     }
