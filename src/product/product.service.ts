@@ -17,17 +17,11 @@ import {
 } from './schemas/product.schema';
 
 import { CreateProductDto } from './dtos/create-product.dto';
-import { Branding } from 'src/branding/schemas/branding.schema';
-import { BrandingDocument } from 'src/branding/schemas/branding.schema';
-import { Tooltip } from 'src/tooltip/schemas/tooltip.schema';
-import { TooltipDocument } from 'src/tooltip/schemas/tooltip.schema';
 
 @Injectable()
 export class ProductService {
     constructor(
         @InjectModel(Product.name) private productModel: Model<ProductDocument>,
-        @InjectModel(Branding.name) private brandingModel: Model<BrandingDocument>,
-        @InjectModel(Tooltip.name) private tooltipModel: Model<TooltipDocument>,
     ) { }
 
     async create(data: CreateProductDto) {
@@ -79,12 +73,6 @@ export class ProductService {
         }
         const product = await this.productModel.findByIdAndDelete(productId);
         if (!product) throw new NotFoundException('Product not found.');
-
-        if (product.branding) {
-            await this.brandingModel.findByIdAndDelete(product.branding);
-        }
-
-        await this.tooltipModel.deleteMany({ productId: product._id });
 
         return {
             message: 'Product deleted successfully',

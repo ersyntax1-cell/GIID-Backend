@@ -4,7 +4,7 @@ import {
     NotFoundException
 } from '@nestjs/common';
 
-import { Model } from 'mongoose';
+import { Model, Types } from 'mongoose';
 
 import {
     Branding,
@@ -59,5 +59,12 @@ export class BrandingService {
             throw new NotFoundException('Branding not found');
         }
         return branding;
+    }
+
+    async deleteIfExists(brandingId: Types.ObjectId | string) {
+        if (!Types.ObjectId.isValid(brandingId)) {
+            return null;
+        }
+        return await this.brandingModel.findByIdAndDelete(brandingId);
     }
 }

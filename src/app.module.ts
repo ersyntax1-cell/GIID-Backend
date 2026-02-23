@@ -5,7 +5,7 @@ import { AuthModule } from './auth/auth.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { UserModule } from './user/user.module';
 import { MongooseModule } from '@nestjs/mongoose';
-import { ProductModule } from './product/product.module';
+import { ProductApiModule } from './product/product.api.module';
 import { TooltipModule } from './tooltip/tooltip.module';
 import { UploadModule } from './upload/upload.module';
 import { DocumentationModule } from './documentation/documentation.module';
@@ -24,7 +24,7 @@ import { BrandingModule } from './branding/branding.module';
       }),
     }),
     UserModule,
-    ProductModule,
+    ProductApiModule,
     TooltipModule,
     UploadModule,
     DocumentationModule,

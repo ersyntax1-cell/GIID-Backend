@@ -81,6 +81,13 @@ export class TooltipService {
             .populate('productId');
     }
 
+    async deleteByProductId(productId: Types.ObjectId | string) {
+        if (!Types.ObjectId.isValid(productId)) {
+            throw new BadRequestException('Invalid productId');
+        }
+        return await this.tooltipModel.deleteMany({ productId: new Types.ObjectId(productId) });
+    }
+
     async findBySelector(
         selector: string
     ) {

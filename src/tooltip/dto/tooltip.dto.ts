@@ -23,11 +23,11 @@ export class TooltipDto {
     image?: string;
 
     @IsString()
-    title: string;
+    @IsOptional()
+    title?: string;
 
     @IsString()
-    @IsOptional()
-    description?: string;
+    description: string;
 
     @ValidateNested()
     @Type(() => PositionDto)

@@ -23,11 +23,11 @@ export class Tooltip {
     @Prop({ required: true, trim: true, minlength: 1 })
     pathname: string;
 
-    @Prop({ required: true, trim: true, minlength: 1 })
-    title: string;
-
     @Prop({ required: false, trim: true })
-    description?: string;
+    title?: string;
+
+    @Prop({ required: true, trim: true, minlength: 1 })
+    description: string;
 
     @Prop({ required: false, trim: true })
     image?: string;

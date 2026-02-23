@@ -20,5 +20,6 @@ import { ProductModule } from 'src/product/product.module';
   ],
   controllers: [BrandingController],
   providers: [BrandingService, BrandingFacadeService],
+  exports: [BrandingService],
 })
 export class BrandingModule { }

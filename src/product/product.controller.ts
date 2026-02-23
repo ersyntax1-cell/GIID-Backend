@@ -8,6 +8,7 @@ import {
     UseGuards
 } from '@nestjs/common';
 import { ProductService } from './product.service';
+import { ProductFacadeService } from './product.facade.service';
 import { CreateProductDto } from './dtos/create-product.dto';
 // import { JwtAuthGuard } from 'src/auth/guard/auth.guard';
 
@@ -15,7 +16,8 @@ import { CreateProductDto } from './dtos/create-product.dto';
 // @UseGuards(JwtAuthGuard)
 export class ProductController {
     constructor(
-        private readonly productService: ProductService
+        private readonly productService: ProductService,
+        private readonly productFacade: ProductFacadeService,
     ) {}
 
     @Post()
@@ -36,6 +38,6 @@ export class ProductController {
     async deleteProduct (
         @Param('productId') productId: string
     ) {
-        return await this.productService.delete(productId);
+        return await this.productFacade.deleteProduct(productId);
     }
 }
