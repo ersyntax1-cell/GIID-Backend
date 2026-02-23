@@ -1,6 +1,7 @@
 import {
     IsIn
 } from 'class-validator';
+
 import type {
     FontAlignment,
     FontSize

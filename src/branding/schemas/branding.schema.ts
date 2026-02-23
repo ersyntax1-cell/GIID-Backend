@@ -21,9 +21,9 @@ import {
     ButtonSchema
 } from './button.schema';
 import {
-    Grabber,
-    GrabberSchema
-} from './grabber.schema';
+    type GrabberAnimation,
+    GRABBER_ANIMATIONS,
+} from '../constants/branding.constants';
 
 @Schema({ timestamps: true })
 export class Branding {
@@ -46,10 +46,11 @@ export class Branding {
     button: Button;
 
     @Prop({
-        type: GrabberSchema,
+        type: String,
+        enum: GRABBER_ANIMATIONS,
         required: true
     })
-    grabber: Grabber;
+    grabberType: GrabberAnimation;
 
     @Prop({
         type: ColorPaletteItemSchema,

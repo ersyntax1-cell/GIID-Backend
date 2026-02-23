@@ -1,17 +1,17 @@
 import {
-    IsMongoId,
-    IsNotEmpty,
-    IsString,
+    IsIn,
     ValidateNested
-} from 'class-validator';
-import {
-    Type
-} from 'class-transformer';
+} from "class-validator";
+import { Type } from "class-transformer";
 
-import { TypographyItemDto } from './typography-item.dto';
-import { ColorPaletteItemDto } from './color-palette-item.dto';
-import { ButtonDto } from './button.dto';
-import { GrabberDto } from './grabber.dto';
+import {
+    GRABBER_ANIMATIONS,
+    type GrabberAnimation,
+} from "../constants/branding.constants";
+
+import { ButtonDto } from "./button.dto";
+import { ColorPaletteItemDto } from "./color-palette-item.dto";
+import { TypographyItemDto } from "./typography-item.dto";
 
 export class BrandingDto {
     @ValidateNested()
@@ -26,9 +26,8 @@ export class BrandingDto {
     @Type(() => ButtonDto)
     button: ButtonDto;
 
-    @ValidateNested()
-    @Type(() => GrabberDto)
-    grabber: GrabberDto;
+    @IsIn(GRABBER_ANIMATIONS)
+    grabberType: GrabberAnimation;
 
     @ValidateNested()
     @Type(() => ColorPaletteItemDto)
@@ -45,9 +44,4 @@ export class BrandingDto {
     @ValidateNested()
     @Type(() => ColorPaletteItemDto)
     secondaryButton: ColorPaletteItemDto;
-
-    @IsString()
-    @IsNotEmpty()
-    @IsMongoId()
-    productId: string;
 }

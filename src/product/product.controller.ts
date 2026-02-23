@@ -22,7 +22,7 @@ export class ProductController {
     async createProduct (
         @Body() body: CreateProductDto,
     ) {
-        return await this.productService.createProduct(body.name, body.host);
+        return await this.productService.create(body);
     }
 
     @Get(':host')
@@ -30,5 +30,12 @@ export class ProductController {
         @Param('host') host: string
     ) {
         return await this.productService.findByHost(host);
+    }
+
+    @Delete(":productId")
+    async deleteProduct (
+        @Param('productId') productId: string
+    ) {
+        return await this.productService.delete(productId);
     }
 }

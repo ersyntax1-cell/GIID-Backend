@@ -1,4 +1,8 @@
-import { IsNotEmpty, IsString, MaxLength } from 'class-validator';
+import {
+  IsNotEmpty,
+  IsString,
+  MaxLength,
+} from 'class-validator';
 
 export class CreateProductDto {
   @IsString()
@@ -11,4 +15,3 @@ export class CreateProductDto {
   @MaxLength(255)
   host: string;
 }
-

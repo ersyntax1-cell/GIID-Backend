@@ -7,41 +7,16 @@ import {
     HydratedDocument,
     Types
 } from 'mongoose';
+
 import {
-    IMAGE_POSITION_VALUES,
-    SIZE_VALUES,
-    TEXT_POSITION_VALUES,
-} from 'src/shared/enums/tooltip.enum';
-import type {
-    ImagePositionType,
-    SizeType,
-    TextPositionType
-} from 'src/shared/enums/tooltip.enum';
+    TooltipPosition,
+    TooltipPositionSchema
+} from './tooltip-position.schema';
 
 export type TooltipDocument = HydratedDocument<Tooltip>;
 
-@Schema({ _id: false })
-export class TooltipSize {
-    @Prop({ type: String, enum: SIZE_VALUES, required: true })
-    title: SizeType;
-
-    @Prop({ type: String, enum: SIZE_VALUES, required: true })
-    description: SizeType;
-}
-
-export const TooltipSizeSchema = SchemaFactory.createForClass(TooltipSize);
-
-@Schema({ _id: false })
-export class TooltipPosition {
-    @Prop({ type: String, enum: IMAGE_POSITION_VALUES, required: false })
-    image?: ImagePositionType;
-}
-
-export const TooltipPositionSchema = SchemaFactory.createForClass(TooltipPosition);
-
 @Schema({ timestamps: true })
 export class Tooltip {
-
     @Prop({ required: true, trim: true, minlength: 1 })
     selector: string;
 

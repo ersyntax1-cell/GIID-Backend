@@ -6,7 +6,7 @@ import {
 import {
     TEXT_POSITION_VALUES,
     type TextPositionType
-} from "src/shared/enums/tooltip.enum";
+} from "src/shared/constants/tooltip.constant";
 
 export class PositionDto {
     @IsEnum(TEXT_POSITION_VALUES)

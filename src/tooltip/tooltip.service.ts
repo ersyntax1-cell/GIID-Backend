@@ -28,7 +28,7 @@ export class TooltipService {
         const tooltip = await this.tooltipModel.create(data);
         await tooltip.save();
 
-        await this.productService.updateProduct(
+        await this.productService.setTooltip(
             tooltip._id,
             new Types.ObjectId(data.productId)
         );
@@ -55,7 +55,7 @@ export class TooltipService {
         if (!deletedTooltip) {
             throw new NotFoundException('Tooltip not found.');
         }
-        await this.productService.deleteTooltip(
+        await this.productService.removeTooltip(
             deletedTooltip.productId,
             new Types.ObjectId(id)
         );

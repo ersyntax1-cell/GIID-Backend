@@ -3,6 +3,7 @@ import {
     Injectable,
     NotFoundException
 } from '@nestjs/common';
+
 import { InjectModel } from '@nestjs/mongoose';
 
 import {
@@ -14,46 +15,30 @@ import {
     Product,
     ProductDocument
 } from './schemas/product.schema';
-import { Tooltip, TooltipDocument } from 'src/tooltip/schemas/tooltip.schema';
-import { Branding, BrandingDocument } from 'src/branding/schemas/branding.schema';
+
+import { CreateProductDto } from './dtos/create-product.dto';
+import { Branding } from 'src/branding/schemas/branding.schema';
+import { BrandingDocument } from 'src/branding/schemas/branding.schema';
+import { Tooltip } from 'src/tooltip/schemas/tooltip.schema';
+import { TooltipDocument } from 'src/tooltip/schemas/tooltip.schema';
 
 @Injectable()
 export class ProductService {
     constructor(
         @InjectModel(Product.name) private productModel: Model<ProductDocument>,
-        @InjectModel(Tooltip.name) private tooltipModel: Model<TooltipDocument>,
         @InjectModel(Branding.name) private brandingModel: Model<BrandingDocument>,
+        @InjectModel(Tooltip.name) private tooltipModel: Model<TooltipDocument>,
     ) { }
 
-    async setBranding(
-        productId: string,
-        brandingId: Types.ObjectId | null,
-    ) {
-        if (!Types.ObjectId.isValid(productId)) {
-            throw new BadRequestException('Invalid productId');
-        }
-        const res = await this.productModel.updateOne(
-            { _id: new Types.ObjectId(productId) },
-            { $set: { branding: brandingId } },
-        );
-
-        if (res.matchedCount === 0) {
-            throw new NotFoundException(`Product not found: ${productId}`);
-        }
-    }
-
-    async createProduct(
-        name: string,
-        host: string
-    ) {
-        const exists = await this.productModel.findOne({ host });
+    async create(data: CreateProductDto) {
+        const exists = await this.productModel.findOne({ host: data.host });
         if (exists) {
             throw new BadRequestException('Already exists');
         }
 
-        const product = await this.productModel.create({
-            name,
-            host,
+        const product = new this.productModel({
+            name: data.name,
+            host: data.host,
             tooltips: [],
             branding: null,
         });
@@ -65,15 +50,18 @@ export class ProductService {
         };
     }
 
-
     async findByHost(host: string) {
-        const product = await this.productModel.findOne({ host }).populate('branding');
-        if (!product) throw new NotFoundException();
-        return {
-            message: 'Product retrieved successfully',
-            productId: product._id,
-            branding: product.branding,
-        };
+        try {
+            const product = await this.productModel.findOne({ host }).populate('branding');
+            if (!product) throw new NotFoundException('Product not found.');
+            return {
+                message: 'Product retrieved successfully',
+                productId: product._id,
+                branding: product.branding,
+            };
+        } catch (error: any) {
+            throw new BadRequestException(error.message);
+        }
     }
 
     async findById(
@@ -87,24 +75,78 @@ export class ProductService {
         return product;
     }
 
-    async updateProduct(
+    async delete (
+        productId: string
+    ) {
+        if (!Types.ObjectId.isValid(productId)) {
+            throw new BadRequestException('Invalid productId');
+        }
+        const product = await this.productModel.findByIdAndDelete(productId);
+        if (!product) throw new NotFoundException('Product not found.');
+
+        const brandingId = product.branding;
+        await this.brandingModel.findByIdAndDelete(brandingId);
+        await this.tooltipModel.deleteMany({ productId });
+
+        return {
+            message: 'Product deleted successfully',
+        };
+    }
+
+    async setBranding(
+        productId: Types.ObjectId | string,
+        brandingId: Types.ObjectId | null,
+    ) {
+        if (!Types.ObjectId.isValid(productId)) {
+            throw new BadRequestException('Invalid productId');
+        }
+
+        try {
+            const res = await this.productModel.updateOne(
+                { _id: productId },
+                { $set: { branding: brandingId } },
+            );
+            if (!res.matchedCount) {
+                throw new NotFoundException('Product not found.');
+            }
+        } catch (error: any) {
+            throw new BadRequestException(error.message);
+        }
+    }
+
+    async setTooltip(
         tooltipId: Types.ObjectId,
         productId: Types.ObjectId
     ) {
+        if (
+            !Types.ObjectId.isValid(productId) ||
+            !Types.ObjectId.isValid(tooltipId)
+        ) {
+            throw new BadRequestException('Invalid productId or tooltipId');
+        }
+
         await this.productModel.updateOne(
             { _id: productId },
             {
                 $addToSet: {
-                    tooltips: new Types.ObjectId(tooltipId)
+                    tooltips: tooltipId
                 }
             }
         )
     }
-    async deleteTooltip(
+
+    async removeTooltip(
         productId: Types.ObjectId,
         tooltipId: Types.ObjectId
     ) {
-        await this.productModel.updateMany(
+        if (
+            !Types.ObjectId.isValid(productId) ||
+            !Types.ObjectId.isValid(tooltipId)
+        ) {
+            throw new BadRequestException('Invalid productId or tooltipId');
+        }
+
+        await this.productModel.updateOne(
             { _id: productId },
             { $pull: { tooltips: tooltipId } }
         )

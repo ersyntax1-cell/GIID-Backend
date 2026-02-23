@@ -7,7 +7,6 @@ import {
     FONT_ALIGNMENT_VALUES,
 } from "../constants/branding.constants";
 
-
 export class ButtonDto {
     @IsNumber()
     radius: number;
