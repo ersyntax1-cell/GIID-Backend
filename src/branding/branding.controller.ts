@@ -5,17 +5,17 @@ import {
   Post,
   Put,
 } from '@nestjs/common';
-import { BrandingService } from './branding.service';
+import { BrandingFacadeService } from './branding.facade.service';
 import { CreateBrandingDto } from './dtos/create-branding.dto';
 import { UpdateBrandingDto } from './dtos/update-branding.dto';
 
 @Controller('branding')
 export class BrandingController {
-  constructor(private readonly brandingService: BrandingService) { }
+  constructor(private readonly brandingFacade: BrandingFacadeService) { }
 
   @Post()
   async createBranding(@Body() data: CreateBrandingDto) {
-    return this.brandingService.create(data);
+    return this.brandingFacade.createBranding(data);
   }
 
   @Put(':productId')
@@ -23,6 +23,6 @@ export class BrandingController {
     @Param('productId') productId: string,
     @Body() data: UpdateBrandingDto
   ) {
-    return this.brandingService.edit(productId, data);
+    return this.brandingFacade.editBranding(productId, data);
   }
 }

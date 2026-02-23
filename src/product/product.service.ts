@@ -51,17 +51,13 @@ export class ProductService {
     }
 
     async findByHost(host: string) {
-        try {
-            const product = await this.productModel.findOne({ host }).populate('branding');
-            if (!product) throw new NotFoundException('Product not found.');
-            return {
-                message: 'Product retrieved successfully',
-                productId: product._id,
-                branding: product.branding,
-            };
-        } catch (error: any) {
-            throw new BadRequestException(error.message);
-        }
+        const product = await this.productModel.findOne({ host }).populate('branding');
+        if (!product) throw new NotFoundException('Product not found.');
+        return {
+            message: 'Product retrieved successfully',
+            productId: product._id,
+            branding: product.branding,
+        };
     }
 
     async findById(
@@ -84,9 +80,11 @@ export class ProductService {
         const product = await this.productModel.findByIdAndDelete(productId);
         if (!product) throw new NotFoundException('Product not found.');
 
-        const brandingId = product.branding;
-        await this.brandingModel.findByIdAndDelete(brandingId);
-        await this.tooltipModel.deleteMany({ productId });
+        if (product.branding) {
+            await this.brandingModel.findByIdAndDelete(product.branding);
+        }
+
+        await this.tooltipModel.deleteMany({ productId: product._id });
 
         return {
             message: 'Product deleted successfully',

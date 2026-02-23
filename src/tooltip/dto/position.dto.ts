@@ -1,15 +1,15 @@
 import {
-    IsEnum,
+    IsIn,
     IsOptional
 } from "class-validator";
 
 import {
-    TEXT_POSITION_VALUES,
-    type TextPositionType
-} from "src/shared/constants/tooltip.constant";
+    IMAGE_POSITION_VALUES,
+    type ImagePositionType
+} from "../constants/tooltip.constant";
 
 export class PositionDto {
-    @IsEnum(TEXT_POSITION_VALUES)
+    @IsIn(IMAGE_POSITION_VALUES)
     @IsOptional()
-    image?: TextPositionType
+    image?: ImagePositionType
 }

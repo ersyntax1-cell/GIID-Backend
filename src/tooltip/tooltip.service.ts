@@ -13,28 +13,30 @@ import {
     Types
 } from 'mongoose';
 import { TooltipDto } from './dto/tooltip.dto';
-import { ProductService } from 'src/product/product.service';
 
 @Injectable()
 export class TooltipService {
     constructor(
         @InjectModel(Tooltip.name) private tooltipModel: Model<TooltipDocument>,
-        private productService: ProductService
     ) { }
 
     async create(
         data: TooltipDto,
     ) {
-        const tooltip = await this.tooltipModel.create(data);
-        await tooltip.save();
+        if (!Types.ObjectId.isValid(data.productId)) {
+            throw new BadRequestException('Invalid productId');
+        }
 
-        await this.productService.setTooltip(
-            tooltip._id,
-            new Types.ObjectId(data.productId)
-        );
-
-        return {
-            message: "A tooltip already saved."
+        try {
+            return await this.tooltipModel.create({
+                ...data,
+                productId: new Types.ObjectId(data.productId),
+            });
+        } catch (e: any) {
+            if (e?.code === 11000) {
+                throw new BadRequestException('Tooltip already exists.');
+            }
+            throw e;
         }
     }
 
@@ -55,13 +57,7 @@ export class TooltipService {
         if (!deletedTooltip) {
             throw new NotFoundException('Tooltip not found.');
         }
-        await this.productService.removeTooltip(
-            deletedTooltip.productId,
-            new Types.ObjectId(id)
-        );
-        return {
-            message: 'Tooltip successfully removed.'
-        }
+        return deletedTooltip;
     }
 
     async edit(
@@ -77,7 +73,12 @@ export class TooltipService {
     async get(
         productId: string
     ) {
-        return await this.tooltipModel.find({ productId }).populate('productId')
+        if (!Types.ObjectId.isValid(productId)) {
+            throw new BadRequestException('Invalid productId');
+        }
+        return await this.tooltipModel
+            .find({ productId: new Types.ObjectId(productId) })
+            .populate('productId');
     }
 
     async findBySelector(

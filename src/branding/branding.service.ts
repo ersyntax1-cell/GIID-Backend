@@ -4,7 +4,7 @@ import {
     NotFoundException
 } from '@nestjs/common';
 
-import { Model, Types } from 'mongoose';
+import { Model } from 'mongoose';
 
 import {
     Branding,
@@ -12,37 +12,25 @@ import {
 } from './schemas/branding.schema';
 
 import { InjectModel } from '@nestjs/mongoose';
-import { ProductService } from 'src/product/product.service';
 import { CreateBrandingDto } from './dtos/create-branding.dto';
 import { BrandingDto } from './dtos/branding.dto';
-import {
-    Product,
-    ProductDocument
-} from 'src/product/schemas/product.schema';
 
 @Injectable()
 export class BrandingService {
     constructor(
         @InjectModel(Branding.name) private brandingModel: Model<BrandingDocument>,
-        @InjectModel(Product.name) private productModel: Model<ProductDocument>,
-        private readonly productService: ProductService,
     ) { }
 
     async create(data: CreateBrandingDto) {
-        await this.productService.findById(data.productId);
-
         try {
             const branding = new this.brandingModel(data);
             await branding.save();
-
-            await this.productService.setBranding(data.productId, branding._id);
-
-            return {
-                message: 'Branding created successfully',
-                brandingId: branding._id,
-            };
+            return branding;
         } catch (err: any) {
-            throw new BadRequestException(err.message);
+            if (err?.code === 11000) {
+                throw new BadRequestException('Branding already exists for this product');
+            }
+            throw err;
         }
     }
 
@@ -62,27 +50,14 @@ export class BrandingService {
         if (!updatedBranding) {
             throw new NotFoundException('Branding not found');
         }
-
-        await this.productService.setBranding(productId, updatedBranding._id);
-
-        return {
-            message: 'Branding updated successfully',
-            brandingId: updatedBranding._id,
-        };
+        return updatedBranding;
     }
 
     async delete(brandingId: string) {
-        try {
-            const branding = await this.brandingModel.findByIdAndDelete(brandingId);
-            if (!branding) {
-                throw new NotFoundException('Branding not found');
-            }
-            await this.productService.setBranding(branding.productId, null);
-            return {
-                message: 'Branding deleted successfully',
-            };
-        } catch (error: any) {
-            throw new BadRequestException(error.message);
+        const branding = await this.brandingModel.findByIdAndDelete(brandingId);
+        if (!branding) {
+            throw new NotFoundException('Branding not found');
         }
+        return branding;
     }
 }

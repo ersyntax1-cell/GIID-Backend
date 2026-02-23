@@ -9,7 +9,7 @@ import {
     // UseGuards
 } from '@nestjs/common';
 import { TooltipDto } from './dto/tooltip.dto';
-import { TooltipService } from './tooltip.service';
+import { TooltipFacadeService } from './tooltip.facade.service';
 // import { JwtAuthGuard } from 'src/auth/guard/auth.guard';
 
 @Controller('tooltip')
@@ -17,28 +17,28 @@ import { TooltipService } from './tooltip.service';
 export class TooltipController {
 
     constructor(
-        private tooltipService: TooltipService
+        private tooltipFacade: TooltipFacadeService
     ) { }
 
     @Post()
     async createTooltip(
         @Body() data: TooltipDto,
     ) {
-        return await this.tooltipService.create(data)
+        return await this.tooltipFacade.createTooltip(data);
     }
 
     @Get(':productId')
     async getTooltips(
         @Param('productId') id: string
     ) {
-        return this.tooltipService.get(id);
+        return this.tooltipFacade.getTooltips(id);
     }
 
     @Delete(":id")
     async removeTooltip (
         @Param("id") id: string
     ) {
-        return this.tooltipService.remove(id)
+        return this.tooltipFacade.removeTooltip(id);
     }
 
     @Put(":id")
@@ -46,6 +46,6 @@ export class TooltipController {
         @Param("id") id: string,
         @Body() body: TooltipDto
     ) {
-        return this.tooltipService.edit(id, body);
+        return this.tooltipFacade.editTooltip(id, body);
     }
 }
