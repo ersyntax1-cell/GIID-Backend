@@ -1,8 +1,8 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { Types } from 'mongoose';
 
-import { TooltipService } from './tooltip.service';
-import { TooltipDto } from './dto/tooltip.dto';
+import { TooltipService } from '../tooltip.service';
+import { TooltipDto } from '../dtos/tooltip.dto';
 import { ProductService } from 'src/product/product.service';
 
 @Injectable()
@@ -25,15 +25,13 @@ export class TooltipFacadeService {
   }
 
   async removeTooltip(id: string) {
-    if (!Types.ObjectId.isValid(id)) {
-      throw new BadRequestException('Invalid tooltipId');
-    }
-
     const deleted = await this.tooltipService.remove(id);
+    if (!deleted) {
+      throw new NotFoundException('Tooltip not found');
+    }
     await this.productService.removeTooltip(deleted.productId, deleted._id);
-
     return {
-      message: 'Tooltip successfully removed.',
+      message: 'Tooltip deleted successfully',
     };
   }
 

@@ -38,27 +38,28 @@ export class BrandingService {
         productId: string,
         data: BrandingDto
     ) {
-        const branding = await this.brandingModel.findOne({ productId });
+        const branding = await this.brandingModel.findOne({ productId: new Types.ObjectId(productId) });
         if (!branding) {
-            throw new NotFoundException('Branding not found');
+            return null;
         }
+
         const updatedBranding = await this.brandingModel.findByIdAndUpdate(
             branding._id,
-            { ...data, productId },
+            data,
             { new: true }
         );
-        if (!updatedBranding) {
-            throw new NotFoundException('Branding not found');
-        }
+
         return updatedBranding;
     }
 
-    async delete(brandingId: string) {
-        const branding = await this.brandingModel.findByIdAndDelete(brandingId);
+    async delete(productId: string) {
+        const branding = await this.brandingModel.findOneAndDelete({ productId: new Types.ObjectId(productId) });
         if (!branding) {
-            throw new NotFoundException('Branding not found');
+            return null;
         }
-        return branding;
+        return {
+            message: 'Branding deleted successfully',
+        };
     }
 
     async deleteIfExists(brandingId: Types.ObjectId | string) {

@@ -12,7 +12,7 @@ import {
     Model,
     Types
 } from 'mongoose';
-import { TooltipDto } from './dto/tooltip.dto';
+import { TooltipDto } from './dtos/tooltip.dto';
 
 @Injectable()
 export class TooltipService {

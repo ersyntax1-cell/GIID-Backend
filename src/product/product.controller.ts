@@ -24,7 +24,7 @@ export class ProductController {
     async createProduct (
         @Body() body: CreateProductDto,
     ) {
-        return await this.productService.create(body);
+        return await this.productFacade.createProduct(body);
     }
 
     @Get(':host')

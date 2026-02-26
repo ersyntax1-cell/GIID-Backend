@@ -8,8 +8,8 @@ import {
     Put,
     // UseGuards
 } from '@nestjs/common';
-import { TooltipDto } from './dto/tooltip.dto';
-import { TooltipFacadeService } from './tooltip.facade.service';
+import { TooltipDto } from './dtos/tooltip.dto';
+import { TooltipFacadeService } from './facades/tooltip.facade.service';
 // import { JwtAuthGuard } from 'src/auth/guard/auth.guard';
 
 @Controller('tooltip')

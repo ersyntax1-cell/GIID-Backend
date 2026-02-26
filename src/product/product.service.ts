@@ -30,17 +30,11 @@ export class ProductService {
             throw new BadRequestException('Already exists');
         }
 
-        const product = new this.productModel({
-            name: data.name,
-            host: data.host,
-            tooltips: [],
-            branding: null,
-        });
+        const product = new this.productModel(data);
         await product.save();
 
         return {
-            message: "Product created successfully",
-            productId: product._id,
+            productId: product._id as string,
         };
     }
 

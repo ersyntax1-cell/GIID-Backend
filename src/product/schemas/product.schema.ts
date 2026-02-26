@@ -25,10 +25,8 @@ export class Product {
     @Prop({
         type: Types.ObjectId,
         ref: Branding.name,
-        required: false,
-        default: null,
     })
-    branding: Types.ObjectId | null;
+    branding: Types.ObjectId;
 }
 
 export const ProductSchema = SchemaFactory.createForClass(Product);

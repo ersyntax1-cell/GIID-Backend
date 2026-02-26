@@ -10,6 +10,8 @@ import { TooltipModule } from './tooltip/tooltip.module';
 import { UploadModule } from './upload/upload.module';
 import { DocumentationModule } from './documentation/documentation.module';
 import { BrandingModule } from './branding/branding.module';
+import { BrandingApiModule } from './branding/facades/branding.api.module';
+import { TooltipApiModule } from './tooltip/facades/tooltip.api.module';
 
 @Module({
   imports: [
@@ -26,9 +28,11 @@ import { BrandingModule } from './branding/branding.module';
     UserModule,
     ProductApiModule,
     TooltipModule,
+    TooltipApiModule,
     UploadModule,
     DocumentationModule,
     BrandingModule,
+    BrandingApiModule,
   ],
   controllers: [AppController],
   providers: [AppService],
