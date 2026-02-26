@@ -8,7 +8,7 @@ import {
     UseGuards
 } from '@nestjs/common';
 import { ProductService } from './product.service';
-import { ProductFacadeService } from './product.facade.service';
+import { ProductFacadeService } from './facades/product.facade.service';
 import { CreateProductDto } from './dtos/create-product.dto';
 // import { JwtAuthGuard } from 'src/auth/guard/auth.guard';
 

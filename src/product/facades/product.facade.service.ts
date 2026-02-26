@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Types } from 'mongoose';
 
-import { ProductService } from './product.service';
+import { ProductService } from '../product.service';
 import { TooltipService } from 'src/tooltip/tooltip.service';
 import { BrandingService } from 'src/branding/branding.service';
 
