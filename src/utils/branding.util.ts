@@ -1,4 +1,4 @@
-import { BrandingModel } from "src/shared/models/branding.model";
+import { BrandingModel } from "src/common/models/branding.model";
 
 export const DEFAULT_BRANING: BrandingModel = {
     title: {
