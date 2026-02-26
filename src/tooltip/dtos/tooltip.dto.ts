@@ -6,7 +6,7 @@ import {
 import {
     Type
 } from "class-transformer";
-
+import { Types } from "mongoose";
 import {
     PositionDto
 } from "./position.dto";
@@ -34,5 +34,5 @@ export class TooltipDto {
     position: PositionDto;
 
     @IsString()
-    productId: string;
+    productId: Types.ObjectId;
 }

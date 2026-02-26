@@ -34,7 +34,7 @@ export class ProductService {
         await product.save();
 
         return {
-            productId: product._id as string,
+            productId: product._id as Types.ObjectId,
         };
     }
 
@@ -49,22 +49,16 @@ export class ProductService {
     }
 
     async findById(
-        productId: string
+        productId: Types.ObjectId
     ) {
-        if (!Types.ObjectId.isValid(productId)) {
-            throw new BadRequestException('Invalid productId');
-        }
         const product = await this.productModel.findById(productId);
         if (!product) throw new NotFoundException('Product not found.');
         return product;
     }
 
     async delete (
-        productId: string
+        productId: Types.ObjectId
     ) {
-        if (!Types.ObjectId.isValid(productId)) {
-            throw new BadRequestException('Invalid productId');
-        }
         const product = await this.productModel.findByIdAndDelete(productId);
         if (!product) throw new NotFoundException('Product not found.');
 
@@ -74,13 +68,9 @@ export class ProductService {
     }
 
     async setBranding(
-        productId: Types.ObjectId | string,
+        productId: Types.ObjectId,
         brandingId: Types.ObjectId | null,
     ) {
-        if (!Types.ObjectId.isValid(productId)) {
-            throw new BadRequestException('Invalid productId');
-        }
-
         try {
             const res = await this.productModel.updateOne(
                 { _id: productId },
@@ -98,13 +88,6 @@ export class ProductService {
         tooltipId: Types.ObjectId,
         productId: Types.ObjectId
     ) {
-        if (
-            !Types.ObjectId.isValid(productId) ||
-            !Types.ObjectId.isValid(tooltipId)
-        ) {
-            throw new BadRequestException('Invalid productId or tooltipId');
-        }
-
         await this.productModel.updateOne(
             { _id: productId },
             {
@@ -119,13 +102,6 @@ export class ProductService {
         productId: Types.ObjectId,
         tooltipId: Types.ObjectId
     ) {
-        if (
-            !Types.ObjectId.isValid(productId) ||
-            !Types.ObjectId.isValid(tooltipId)
-        ) {
-            throw new BadRequestException('Invalid productId or tooltipId');
-        }
-
         await this.productModel.updateOne(
             { _id: productId },
             { $pull: { tooltips: tooltipId } }

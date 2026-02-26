@@ -10,6 +10,8 @@ import {
 import { ProductService } from './product.service';
 import { ProductFacadeService } from './facades/product.facade.service';
 import { CreateProductDto } from './dtos/create-product.dto';
+import { ParseObjectIdPipe } from 'src/common/pipes/parse-objectid.pipe';
+import { Types } from 'mongoose';
 // import { JwtAuthGuard } from 'src/auth/guard/auth.guard';
 
 @Controller('product')
@@ -36,7 +38,7 @@ export class ProductController {
 
     @Delete(":productId")
     async deleteProduct (
-        @Param('productId') productId: string
+        @Param('productId', ParseObjectIdPipe) productId: Types.ObjectId
     ) {
         return await this.productFacade.deleteProduct(productId);
     }

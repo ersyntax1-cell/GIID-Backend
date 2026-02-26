@@ -11,6 +11,8 @@ import {
 import { TooltipDto } from './dtos/tooltip.dto';
 import { TooltipFacadeService } from './facades/tooltip.facade.service';
 // import { JwtAuthGuard } from 'src/auth/guard/auth.guard';
+import { ParseObjectIdPipe } from 'src/common/pipes/parse-objectid.pipe';
+import { Types } from 'mongoose';
 
 @Controller('tooltip')
 // @UseGuards(JwtAuthGuard)
@@ -29,21 +31,21 @@ export class TooltipController {
 
     @Get(':productId')
     async getTooltips(
-        @Param('productId') id: string
+        @Param('productId', ParseObjectIdPipe) id: Types.ObjectId
     ) {
         return this.tooltipFacade.getTooltips(id);
     }
 
     @Delete(":id")
     async removeTooltip (
-        @Param("id") id: string
+        @Param("id", ParseObjectIdPipe) id: Types.ObjectId
     ) {
         return this.tooltipFacade.removeTooltip(id);
     }
 
     @Put(":id")
     async editTooltip (
-        @Param("id") id: string,
+        @Param("id", ParseObjectIdPipe) id: Types.ObjectId,
         @Body() body: TooltipDto
     ) {
         return this.tooltipFacade.editTooltip(id, body);

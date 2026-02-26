@@ -23,14 +23,10 @@ export class TooltipService {
     async create(
         data: TooltipDto,
     ) {
-        if (!Types.ObjectId.isValid(data.productId)) {
-            throw new BadRequestException('Invalid productId');
-        }
-
         try {
             return await this.tooltipModel.create({
                 ...data,
-                productId: new Types.ObjectId(data.productId),
+                productId: data.productId,
             });
         } catch (e: any) {
             if (e?.code === 11000) {
@@ -41,7 +37,7 @@ export class TooltipService {
     }
 
     async getById(
-        id: string
+        id: Types.ObjectId
     ) {
         const tooltip = await this.tooltipModel.findById(id);
         return {
@@ -51,7 +47,7 @@ export class TooltipService {
     }
 
     async remove(
-        id: string
+        id: Types.ObjectId
     ) {
         const deletedTooltip = await this.tooltipModel.findByIdAndDelete(id);
         if (!deletedTooltip) {
@@ -61,7 +57,7 @@ export class TooltipService {
     }
 
     async edit(
-        id: string,
+        id: Types.ObjectId,
         data: TooltipDto
     ) {
         await this.tooltipModel.findByIdAndUpdate(id, data);
@@ -71,21 +67,15 @@ export class TooltipService {
     }
 
     async get(
-        productId: string
+        productId: Types.ObjectId
     ) {
-        if (!Types.ObjectId.isValid(productId)) {
-            throw new BadRequestException('Invalid productId');
-        }
         return await this.tooltipModel
-            .find({ productId: new Types.ObjectId(productId) })
+            .find({ productId })
             .populate('productId');
     }
 
-    async deleteByProductId(productId: Types.ObjectId | string) {
-        if (!Types.ObjectId.isValid(productId)) {
-            throw new BadRequestException('Invalid productId');
-        }
-        return await this.tooltipModel.deleteMany({ productId: new Types.ObjectId(productId) });
+    async deleteByProductId(productId: Types.ObjectId) {
+        return await this.tooltipModel.deleteMany({ productId });
     }
 
     async findBySelector(

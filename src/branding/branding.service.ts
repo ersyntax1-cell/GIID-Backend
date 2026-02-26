@@ -35,10 +35,10 @@ export class BrandingService {
     }
 
     async edit(
-        productId: string,
+        productId: Types.ObjectId,
         data: BrandingDto
     ) {
-        const branding = await this.brandingModel.findOne({ productId: new Types.ObjectId(productId) });
+        const branding = await this.brandingModel.findOne({ productId });
         if (!branding) {
             return null;
         }
@@ -52,8 +52,8 @@ export class BrandingService {
         return updatedBranding;
     }
 
-    async delete(productId: string) {
-        const branding = await this.brandingModel.findOneAndDelete({ productId: new Types.ObjectId(productId) });
+    async delete(productId: Types.ObjectId) {
+        const branding = await this.brandingModel.findOneAndDelete({ productId });
         if (!branding) {
             return null;
         }
@@ -62,10 +62,7 @@ export class BrandingService {
         };
     }
 
-    async deleteIfExists(brandingId: Types.ObjectId | string) {
-        if (!Types.ObjectId.isValid(brandingId)) {
-            return null;
-        }
+    async deleteIfExists(brandingId: Types.ObjectId) {
         return await this.brandingModel.findByIdAndDelete(brandingId);
     }
 }

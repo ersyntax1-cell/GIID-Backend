@@ -2,6 +2,7 @@ import {
   Injectable,
   NotFoundException
 } from '@nestjs/common';
+import { Types } from 'mongoose';
 
 import { BrandingService } from '../branding.service';
 import { ProductService } from 'src/product/product.service';
@@ -13,7 +14,10 @@ export class BrandingFacadeService {
     private readonly brandingService: BrandingService,
     private readonly productService: ProductService,
   ) { }
-  async editBranding(productId: string, data: BrandingDto) {
+  async editBranding(
+    productId: Types.ObjectId,
+    data: BrandingDto
+  ) {
     const branding = await this.brandingService.edit(productId, data);
     if (!branding) {
       throw new NotFoundException('Branding not found for this product');
@@ -26,7 +30,7 @@ export class BrandingFacadeService {
     };
   }
 
-  async deleteBranding(productId: string) {
+  async deleteBranding(productId: Types.ObjectId) {
     const branding = await this.brandingService.delete(productId);
     if (!branding) {
       throw new NotFoundException('Branding not found for this product');

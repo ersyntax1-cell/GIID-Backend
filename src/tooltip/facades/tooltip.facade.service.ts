@@ -24,7 +24,7 @@ export class TooltipFacadeService {
     };
   }
 
-  async removeTooltip(id: string) {
+  async removeTooltip(id: Types.ObjectId) {
     const deleted = await this.tooltipService.remove(id);
     if (!deleted) {
       throw new NotFoundException('Tooltip not found');
@@ -35,11 +35,11 @@ export class TooltipFacadeService {
     };
   }
 
-  async editTooltip(id: string, data: TooltipDto) {
+  async editTooltip(id: Types.ObjectId, data: TooltipDto) {
     return this.tooltipService.edit(id, data);
   }
 
-  async getTooltips(productId: string) {
+  async getTooltips(productId: Types.ObjectId) {
     return this.tooltipService.get(productId);
   }
 }

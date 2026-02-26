@@ -4,8 +4,10 @@ import {
   Param,
   Put,
 } from '@nestjs/common';
+import { Types } from 'mongoose';
 import { BrandingFacadeService } from './facades/branding.facade.service';
 import { BrandingDto } from './dtos/branding.dto';
+import { ParseObjectIdPipe } from 'src/common/pipes/parse-objectid.pipe';
 
 @Controller('branding')
 export class BrandingController {
@@ -13,7 +15,7 @@ export class BrandingController {
 
   @Put(':productId')
   async editBranding(
-    @Param('productId') productId: string,
+    @Param('productId', ParseObjectIdPipe) productId: Types.ObjectId,
     @Body() data: BrandingDto
   ) {
     return this.brandingFacade.editBranding(productId, data);
