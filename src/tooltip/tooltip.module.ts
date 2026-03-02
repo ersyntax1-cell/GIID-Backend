@@ -1,7 +1,12 @@
 import { Module } from '@nestjs/common';
-import { TooltipService } from './tooltip.service';
 import { MongooseModule } from '@nestjs/mongoose';
-import { Tooltip, TooltipSchema } from './schemas/tooltip.schema';
+
+import {
+  Tooltip,
+  TooltipSchema
+} from './schemas/tooltip.schema';
+
+import { TooltipService } from './tooltip.service';
 
 @Module({
   imports: [
@@ -13,4 +18,4 @@ import { Tooltip, TooltipSchema } from './schemas/tooltip.schema';
   providers: [TooltipService],
   exports: [TooltipService]
 })
-export class TooltipModule {}
+export class TooltipModule { }

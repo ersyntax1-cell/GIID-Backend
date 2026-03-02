@@ -1,3 +1,5 @@
+import { Types } from 'mongoose';
+
 import {
     Body,
     Controller,
@@ -6,16 +8,14 @@ import {
     Param,
     Post,
     Put,
-    // UseGuards
 } from '@nestjs/common';
+
+import { ParseObjectIdPipe } from 'src/common/pipes/parse-objectid.pipe';
+
 import { TooltipDto } from './dtos/tooltip.dto';
 import { TooltipFacadeService } from './facades/tooltip.facade.service';
-// import { JwtAuthGuard } from 'src/auth/guard/auth.guard';
-import { ParseObjectIdPipe } from 'src/common/pipes/parse-objectid.pipe';
-import { Types } from 'mongoose';
 
 @Controller('tooltip')
-// @UseGuards(JwtAuthGuard)
 export class TooltipController {
 
     constructor(

@@ -1,7 +1,12 @@
 import { Module } from '@nestjs/common';
-import { ProductService } from './product.service';
 import { MongooseModule } from '@nestjs/mongoose';
-import { Product, ProductSchema } from './schemas/product.schema';
+
+import {
+  Product,
+  ProductSchema
+} from './schemas/product.schema';
+
+import { ProductService } from './product.service';
 
 @Module({
   imports: [
@@ -13,4 +18,4 @@ import { Product, ProductSchema } from './schemas/product.schema';
   providers: [ProductService],
   exports: [ProductService]
 })
-export class ProductModule {}
+export class ProductModule { }

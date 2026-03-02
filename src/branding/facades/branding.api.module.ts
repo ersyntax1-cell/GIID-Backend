@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
+
+import { ProductModule } from 'src/product/product.module';
+
 import { BrandingFacadeService } from './branding.facade.service';
 import { BrandingController } from '../branding.controller';
-import { ProductModule } from 'src/product/product.module';
 import { BrandingModule } from '../branding.module';
 
 @Module({

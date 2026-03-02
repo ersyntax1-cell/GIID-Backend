@@ -1,19 +1,22 @@
+import { InjectModel } from '@nestjs/mongoose';
+
 import {
     BadRequestException,
     Injectable,
-    NotFoundException
 } from '@nestjs/common';
 
-import { Model, Types } from 'mongoose';
+import {
+    Model,
+    Types
+} from 'mongoose';
 
 import {
     Branding,
     BrandingDocument
 } from './schemas/branding.schema';
 
-import { InjectModel } from '@nestjs/mongoose';
-import { CreateBrandingDto } from './dtos/create-branding.dto';
 import { BrandingDto } from './dtos/branding.dto';
+import { CreateBrandingDto } from './dtos/create-branding.dto';
 
 @Injectable()
 export class BrandingService {

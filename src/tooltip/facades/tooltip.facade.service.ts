@@ -1,4 +1,7 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException
+} from '@nestjs/common';
 import { Types } from 'mongoose';
 
 import { TooltipService } from '../tooltip.service';
@@ -10,7 +13,7 @@ export class TooltipFacadeService {
   constructor(
     private readonly tooltipService: TooltipService,
     private readonly productService: ProductService,
-  ) {}
+  ) { }
 
   async createTooltip(data: TooltipDto) {
     await this.productService.findById(data.productId);

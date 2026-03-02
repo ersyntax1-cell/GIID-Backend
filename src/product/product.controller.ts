@@ -1,3 +1,5 @@
+import { Types } from 'mongoose';
+
 import {
     Body,
     Controller,
@@ -5,17 +7,15 @@ import {
     Get,
     Param,
     Post,
-    UseGuards
 } from '@nestjs/common';
+
+import { ParseObjectIdPipe } from 'src/common/pipes/parse-objectid.pipe';
+
 import { ProductService } from './product.service';
 import { ProductFacadeService } from './facades/product.facade.service';
 import { CreateProductDto } from './dtos/create-product.dto';
-import { ParseObjectIdPipe } from 'src/common/pipes/parse-objectid.pipe';
-import { Types } from 'mongoose';
-// import { JwtAuthGuard } from 'src/auth/guard/auth.guard';
 
 @Controller('product')
-// @UseGuards(JwtAuthGuard)
 export class ProductController {
     constructor(
         private readonly productService: ProductService,

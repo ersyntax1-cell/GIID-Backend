@@ -4,10 +4,13 @@ import {
   Param,
   Put,
 } from '@nestjs/common';
+
 import { Types } from 'mongoose';
-import { BrandingFacadeService } from './facades/branding.facade.service';
-import { BrandingDto } from './dtos/branding.dto';
+
 import { ParseObjectIdPipe } from 'src/common/pipes/parse-objectid.pipe';
+
+import { BrandingDto } from './dtos/branding.dto';
+import { BrandingFacadeService } from './facades/branding.facade.service';
 
 @Controller('branding')
 export class BrandingController {

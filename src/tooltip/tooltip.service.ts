@@ -1,9 +1,10 @@
+import { InjectModel } from '@nestjs/mongoose';
+
 import {
     BadRequestException,
     Injectable,
     NotFoundException
 } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
 import {
     Tooltip,
     TooltipDocument
@@ -12,6 +13,7 @@ import {
     Model,
     Types
 } from 'mongoose';
+
 import { TooltipDto } from './dtos/tooltip.dto';
 
 @Injectable()

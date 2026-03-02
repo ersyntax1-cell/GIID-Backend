@@ -1,11 +1,13 @@
+import { Types } from 'mongoose';
+
 import {
   Injectable,
   NotFoundException
 } from '@nestjs/common';
-import { Types } from 'mongoose';
+
+import { ProductService } from 'src/product/product.service';
 
 import { BrandingService } from '../branding.service';
-import { ProductService } from 'src/product/product.service';
 import { BrandingDto } from '../dtos/branding.dto';
 
 @Injectable()
