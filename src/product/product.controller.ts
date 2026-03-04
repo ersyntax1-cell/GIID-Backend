@@ -22,6 +22,8 @@ import { ProductService } from './product.service';
 import { ProductFacadeService } from './use-cases/product.facade.service';
 
 import { CreateProductDto } from './dtos/create-product.dto';
+import { ProductMessageResponseDto } from './dtos/product-message-response.dto';
+import { ProductByHostResponseDto } from './dtos/product-by-host-response.dto';
 
 @Controller('product')
 @ApiTags('Product')
@@ -33,7 +35,7 @@ export class ProductController {
 
     @Post()
     @ApiOperation({ summary: 'Create a new product' })
-    @ApiResponse({ status: 201, description: 'Product created successfully' })
+    @ApiResponse({ status: 201, description: 'Product created successfully', type: ProductMessageResponseDto })
     @ApiResponse({ status: 400, description: 'Bad request' })
     async createProduct(
         @Body() body: CreateProductDto,
@@ -43,9 +45,9 @@ export class ProductController {
 
     @Get(':host')
     @ApiOperation({ summary: 'Get a product by host', description: 'Get a product by host' })
-    @ApiResponse({ status: 404, description: 'Product not found' })
     @ApiParam({ name: 'host', description: 'The host of the product' })
-    @ApiResponse({ status: 200, description: 'Product found successfully' })
+    @ApiResponse({ status: 200, description: 'Product found successfully', type: ProductByHostResponseDto })
+    @ApiResponse({ status: 404, description: 'Product not found' })
     async getProductByHost(
         @Param('host') host: string
     ) {
@@ -54,7 +56,8 @@ export class ProductController {
 
     @Delete(":productId")
     @ApiOperation({ summary: 'Delete a product by product id' })
-    @ApiResponse({ status: 200, description: 'Product deleted successfully' })
+    @ApiParam({ name: 'productId', description: 'MongoDB ObjectId of the product' })
+    @ApiResponse({ status: 200, description: 'Product deleted successfully', type: ProductMessageResponseDto })
     @ApiResponse({ status: 404, description: 'Product not found' })
     async deleteProduct(
         @Param('productId', ParseObjectIdPipe) productId: Types.ObjectId
