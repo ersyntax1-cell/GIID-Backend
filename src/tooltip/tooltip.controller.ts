@@ -13,7 +13,7 @@ import {
 import { ParseObjectIdPipe } from 'src/common/pipes/parse-objectid.pipe';
 
 import { TooltipDto } from './dtos/tooltip.dto';
-import { TooltipFacadeService } from './facades/tooltip.facade.service';
+import { TooltipFacadeService } from './use-cases/tooltip.facade.service';
 
 @Controller('tooltip')
 export class TooltipController {

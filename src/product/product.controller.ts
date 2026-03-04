@@ -12,7 +12,7 @@ import {
 import { ParseObjectIdPipe } from 'src/common/pipes/parse-objectid.pipe';
 
 import { ProductService } from './product.service';
-import { ProductFacadeService } from './facades/product.facade.service';
+import { ProductFacadeService } from './use-cases/product.facade.service';
 import { CreateProductDto } from './dtos/create-product.dto';
 
 @Controller('product')

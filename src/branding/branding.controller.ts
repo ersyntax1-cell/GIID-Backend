@@ -10,7 +10,7 @@ import { Types } from 'mongoose';
 import { ParseObjectIdPipe } from 'src/common/pipes/parse-objectid.pipe';
 
 import { BrandingDto } from './dtos/branding.dto';
-import { BrandingFacadeService } from './facades/branding.facade.service';
+import { BrandingFacadeService } from './use-cases/branding.facade.service';
 
 @Controller('branding')
 export class BrandingController {
