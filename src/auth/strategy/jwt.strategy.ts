@@ -21,6 +21,6 @@ export class JwtStrategy extends PassportStrategy(JwtStrategyBase) {
   // http, https protocol, rest api, mongodb, sql
 
   async validate(payload: any) {
-    return { userId: payload.sub, email: payload.email, role: payload.role };
+    return { userId: payload.sub, name: payload.name };
   }
 }
