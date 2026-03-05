@@ -8,17 +8,14 @@ import {
     UseGuards,
 } from '@nestjs/common';
 
-import {
-    ApiOperation,
-    ApiResponse
-} from '@nestjs/swagger';
-
+import { ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { UserDto } from 'src/user/dto/user.dto';
 import { UserService } from 'src/user/user.service';
 
 import { AuthService } from './auth.service';
 import { JwtAuthGuard } from './guard/auth.guard';
 
+@ApiTags('Auth')
 @Controller('auth')
 export class AuthController {
     constructor(
@@ -29,7 +26,8 @@ export class AuthController {
 
     @Post('register')
     @ApiOperation({ summary: 'Register a new user' })
-    @ApiResponse({ status: 201, description: 'User registered successfully' })
+    @ApiBody({ type: UserDto })
+    @ApiResponse({ status: 201, description: 'User registered successfully; returns access token' })
     @ApiResponse({ status: 400, description: 'Bad request' })
     async register(@Body() body: UserDto) {
         const user = await this.usersService.create(body);
@@ -37,8 +35,9 @@ export class AuthController {
     }
 
     @Post('login')
-    @ApiOperation({ summary: 'Login a user' })
-    @ApiResponse({ status: 200, description: 'User logged in successfully' })
+    @ApiOperation({ summary: 'Login with name and password' })
+    @ApiBody({ type: UserDto })
+    @ApiResponse({ status: 200, description: 'Login successful; returns access token' })
     @ApiResponse({ status: 401, description: 'Unauthorized' })
     async login(@Body() body: UserDto) {
         const user = await this.authService.validateUser(body.name, body.password);
@@ -51,9 +50,9 @@ export class AuthController {
     }
 
     @UseGuards(JwtAuthGuard)
-    @Get("token")
-    @ApiOperation({ summary: 'Check a token' })
-    @ApiResponse({ status: 200, description: 'Token is valid' })
+    @Get('token')
+    @ApiOperation({ summary: 'Validate JWT and return user payload' })
+    @ApiResponse({ status: 200, description: 'Token is valid; returns valid flag and user' })
     @ApiResponse({ status: 401, description: 'Unauthorized' })
     checkToken(
         @Req() req: Request

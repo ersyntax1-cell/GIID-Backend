@@ -4,9 +4,9 @@ import {
 } from '@nestjs/swagger';
 
 export class ProductMessageResponseDto {
-    @ApiProperty({ example: 'Product created successfully' })
+    @ApiProperty({ description: 'Success message', example: 'Product created successfully' })
     message: string;
 
-    @ApiPropertyOptional({ description: 'MongoDB ObjectId' })
+    @ApiPropertyOptional({ description: 'MongoDB ObjectId of the product (on create)' })
     productId?: string;
 }

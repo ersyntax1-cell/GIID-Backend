@@ -45,7 +45,11 @@ export class ProductController {
 
     @Get(':host')
     @ApiOperation({ summary: 'Get a product by host', description: 'Get a product by host' })
-    @ApiParam({ name: 'host', description: 'The host of the product' })
+    @ApiParam({
+        name: 'host',
+        description: 'Product host (domain or URL)',
+        schema: { type: 'string', example: 'https://example.com' },
+    })
     @ApiResponse({ status: 200, description: 'Product found successfully', type: ProductByHostResponseDto })
     @ApiResponse({ status: 404, description: 'Product not found' })
     async getProductByHost(
@@ -56,7 +60,11 @@ export class ProductController {
 
     @Delete(":productId")
     @ApiOperation({ summary: 'Delete a product by product id' })
-    @ApiParam({ name: 'productId', description: 'MongoDB ObjectId of the product' })
+    @ApiParam({
+        name: 'productId',
+        description: 'MongoDB ObjectId of the product',
+        schema: { type: 'string', example: '507f1f77bcf86cd799439011' },
+    })
     @ApiResponse({ status: 200, description: 'Product deleted successfully', type: ProductMessageResponseDto })
     @ApiResponse({ status: 404, description: 'Product not found' })
     async deleteProduct(

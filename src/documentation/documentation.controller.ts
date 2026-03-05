@@ -4,11 +4,20 @@ import {
     Param,
     Res
 } from '@nestjs/common';
+import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
 
+@ApiTags('Documentation')
 @Controller('documentation')
 export class DocumentationController {
     @Get(':productId/tooltip.js')
+    @ApiOperation({ summary: 'Get tooltip loader script for a product' })
+    @ApiParam({
+        name: 'productId',
+        description: 'MongoDB ObjectId of the product',
+        schema: { type: 'string', example: '507f1f77bcf86cd799439011' },
+    })
+    @ApiResponse({ status: 200, description: 'JavaScript file that defines window.tooltipGetter' })
     getTooltipJs(@Param('productId') productId: string, @Res() res: Response) {
         const js = `
         async function tooltipGetter() {

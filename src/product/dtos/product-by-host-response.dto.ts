@@ -4,12 +4,12 @@ import {
 } from '@nestjs/swagger';
 
 export class ProductByHostResponseDto {
-  @ApiProperty({ example: 'Product retrieved successfully' })
+  @ApiProperty({ description: 'Success message', example: 'Product retrieved successfully' })
   message: string;
 
   @ApiProperty({ description: 'MongoDB ObjectId of the product' })
   productId: string;
 
-  @ApiPropertyOptional({ description: 'Branding data (populate)' })
+  @ApiPropertyOptional({ description: 'Branding document (populated)' })
   branding?: unknown;
 }
