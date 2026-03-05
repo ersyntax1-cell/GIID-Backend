@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy as JwtStrategyBase } from 'passport-jwt';
 import { ConfigService } from '@nestjs/config';
+import { Payload } from '../models/payload.model';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(JwtStrategyBase) {
@@ -20,7 +21,7 @@ export class JwtStrategy extends PassportStrategy(JwtStrategyBase) {
 
   // http, https protocol, rest api, mongodb, sql
 
-  async validate(payload: any) {
+  async validate(payload: Payload) {
     return { userId: payload.sub, name: payload.name };
   }
 }
