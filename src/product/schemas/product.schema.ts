@@ -1,5 +1,13 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { Document, Types } from 'mongoose';
+import {
+    Prop,
+    Schema,
+    SchemaFactory
+} from '@nestjs/mongoose';
+import {
+    Document,
+    Types
+} from 'mongoose';
+
 import { Tooltip } from 'src/tooltip/schemas/tooltip.schema';
 import { Branding } from 'src/branding/schemas/branding.schema';
 
