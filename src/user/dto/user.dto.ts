@@ -1,13 +1,14 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import {
+    ApiProperty,
+    ApiPropertyOptional
+} from '@nestjs/swagger';
 import {
     IsString,
     MinLength,
-    IsOptional
 } from 'class-validator';
 
 export class UserDto {
     @ApiPropertyOptional({ description: 'User display name', example: 'john' })
-    @IsOptional()
     @IsString()
     name: string;
 
