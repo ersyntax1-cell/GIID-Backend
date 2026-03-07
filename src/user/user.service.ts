@@ -1,9 +1,9 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { User, UserDocument } from './schema/user.schema';
-import { Model } from 'mongoose';
-import { UserDto } from './dto/user.dto';
+import { Model, Types } from 'mongoose';
 import * as bcrypt from 'bcrypt';
+import { UserDto } from './dto/user.dto';
+import { User, UserDocument } from './schema/user.schema';
 
 @Injectable()
 export class UserService {
@@ -28,6 +28,10 @@ export class UserService {
 
     async findByName(name: string) {
         return this.userModel.findOne({ name }).exec();
+    }
+
+    async findById(id: Types.ObjectId): Promise<UserDocument | null> {
+        return this.userModel.findById(id).exec();
     }
 
     async validateUser(name: string, password: string): Promise<UserDocument | null> {
