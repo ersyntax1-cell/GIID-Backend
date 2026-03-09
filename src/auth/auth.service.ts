@@ -22,7 +22,7 @@ export class AuthService {
 
     async login(user: UserDocument) {
         const access_token = this.jwtService.sign({ name: user.name, sub: user._id });
-        const refresh_token = await this.createRefreshToken(user._id as Types.ObjectId);
+        const refresh_token = await this.createRefreshToken(user._id);
         return { access_token, refresh_token };
     }
 
