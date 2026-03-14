@@ -1,6 +1,8 @@
 import { Module } from '@nestjs/common';
+
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { JwtModule, JwtModuleOptions } from '@nestjs/jwt';
+
 import { PassportModule } from '@nestjs/passport';
 import { UserModule } from 'src/user/user.module';
 

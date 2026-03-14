@@ -1,9 +1,17 @@
-import { createHash } from 'crypto';
-import { Injectable, UnauthorizedException } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
 import { Types } from 'mongoose';
+
+import { createHash } from 'crypto';
 import { nanoid } from 'nanoid';
+
+import { JwtService } from '@nestjs/jwt';
+
+import {
+    Injectable,
+    UnauthorizedException
+} from '@nestjs/common';
+
 import { UserDocument } from 'src/user/schema/user.schema';
+
 import { UserService } from 'src/user/user.service';
 
 import { RefreshTokenStore } from './infrastructure/refresh-token.store';
@@ -14,7 +22,7 @@ export class AuthService {
         private readonly userService: UserService,
         private readonly jwtService: JwtService,
         private readonly refreshTokenStore: RefreshTokenStore,
-    ) {}
+    ) { }
 
     async validateUser(name: string, password: string): Promise<UserDocument | null> {
         return this.userService.validateUser(name, password);
