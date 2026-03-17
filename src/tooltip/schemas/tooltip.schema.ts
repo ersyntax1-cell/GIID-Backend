@@ -13,6 +13,11 @@ import {
     TooltipPositionSchema
 } from './tooltip-position.schema';
 
+import {
+    type Languages,
+    LanguagesSchema
+} from 'src/common/schemas/languages.schema';
+
 export type TooltipDocument = HydratedDocument<Tooltip>;
 
 @Schema({ timestamps: true })
@@ -23,11 +28,11 @@ export class Tooltip {
     @Prop({ required: true, trim: true, minlength: 1 })
     pathname: string;
 
-    @Prop({ required: false, trim: true })
-    title?: string;
+    @Prop({ type: LanguagesSchema, required: false, trim: true })
+    title: Languages;
 
-    @Prop({ required: true, trim: true, minlength: 1 })
-    description: string;
+    @Prop({ type: LanguagesSchema, required: false, trim: true })
+    description?: Languages;
 
     @Prop({ required: false, trim: true })
     image?: string;

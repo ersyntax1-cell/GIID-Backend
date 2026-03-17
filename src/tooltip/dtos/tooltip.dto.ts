@@ -1,17 +1,20 @@
+import { Types } from 'mongoose';
+
 import {
     IsString,
     ValidateNested,
-    IsOptional
-} from "class-validator";
-import {
-    Type
-} from "class-transformer";
-import { Types } from "mongoose";
-import {
-    PositionDto
-} from "./position.dto";
+    IsOptional,
+    IsMongoId
+} from 'class-validator';
+import { Type } from 'class-transformer';
 
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import {
+    ApiProperty,
+    ApiPropertyOptional
+} from '@nestjs/swagger';
+
+import { LocalizedTextDto } from 'src/common/dtos/localized-text.dto';
+import { PositionDto } from './position.dto';
 
 export class TooltipDto {
     @ApiProperty({ description: 'CSS selector of the target HTML element', example: '.btn-primary' })
@@ -27,14 +30,25 @@ export class TooltipDto {
     @IsOptional()
     image?: string;
 
-    @ApiPropertyOptional({ description: 'Optional tooltip title' })
-    @IsString()
+    @ApiPropertyOptional({
+        description: 'Tooltip title by language (en, ru, de)',
+        type: LocalizedTextDto,
+        example: { en: 'Click to proceed', ru: 'Нажмите для продолжения', de: 'Klicken Sie, um fortzufahren' }
+    })
+    @ValidateNested()
+    @Type(() => LocalizedTextDto)
     @IsOptional()
-    title?: string;
+    title?: LocalizedTextDto;
 
-    @ApiProperty({ description: 'Tooltip body text', example: 'Click to proceed' })
-    @IsString()
-    description: string;
+    @ApiPropertyOptional({
+        description: 'Tooltip description by language (en, ru, de)',
+        type: LocalizedTextDto,
+        example: { en: 'Click to proceed', ru: 'Нажмите для продолжения', de: 'Klicken Sie, um fortzufahren' }
+    })
+    @ValidateNested()
+    @Type(() => LocalizedTextDto)
+    @IsOptional()
+    description?: LocalizedTextDto;
 
     @ApiProperty({ description: 'Tooltip position options', type: PositionDto })
     @ValidateNested()
@@ -42,6 +56,6 @@ export class TooltipDto {
     position: PositionDto;
 
     @ApiProperty({ description: 'MongoDB ObjectId of the product', example: '507f1f77bcf86cd799439011' })
-    @IsString()
+    @IsMongoId()
     productId: Types.ObjectId;
 }
